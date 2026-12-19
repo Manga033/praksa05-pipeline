@@ -10,6 +10,12 @@ on:
         default: normal
   # schedule:
   #   - cron: '15 8 * * 2'
+  # Zakomentarisano je jer schedule radi samo na podrazumijevanoj grani (main), gdje trenutno nema ci/,
+  # pa bi svakog utorka u 08:15 UTC zavrsio operativnom greskom.
+  # Zakazani run nema ulaz scenario i niko ga ne ceka niti pregleda; provjera se pokrece namjerno, na PR ili rucno.
+  # Prijedlog: radnim danima u 20:10, pregled rezultata sljedece jutro.
+  # schedule:
+  #   - cron: '10 20 * * 1-5' 
 permissions:
   contents: read
 jobs:
