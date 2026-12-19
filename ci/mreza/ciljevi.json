@@ -1,0 +1,7 @@
+{
+  "lab": {
+    "adresa": "127.0.0.1",
+    "portovi": [18080, 18081],
+    "opis": "Dva testna servisa na jednom lokalnom hostu; drugi se dodaje u kontrolisanoj promjeni."
+  }
+}
