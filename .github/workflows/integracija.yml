@@ -1,0 +1,38 @@
+name: Integracija 05
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Stanje nastavnog servisa
+        type: choice
+        options: [normal, unavailable]
+        default: normal
+  # schedule:
+  #   - cron: '15 8 * * 2'
+permissions:
+  contents: read
+jobs:
+  provjera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
+        with:
+          persist-credentials: false
+      - name: Pripremi laboratoriju
+        run: |
+          mkdir -p rad
+          python3 ci/web/ci/preuzmi_sliku.py > rad/slika.log 2>&1
+      - name: Provjeri i uslovno pokreni demo
+        env:
+          SCENARIO: ${{ inputs.scenario || 'normal' }}
+        run: python3 ci/pipeline.py rad/run --scenario "$SCENARIO"
+      - name: Sačuvaj i nepotpune dokaze
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: provjera-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rad/
+          retention-days: 7
+          if-no-files-found: error
